@@ -44,10 +44,10 @@ Open5GS has **17 network functions**. Mason Core keeps **7**.
 |------|--------|
 | `open5gs/meson_options.txt` | Added `mason_core` boolean build option |
 | `open5gs/src/meson.build` | Gate LTE NFs and optional 5G NFs behind `mason_core=true` |
-| `mason-core/configs/*.yaml` | Pi-optimised configs: max_ue=128, no SCP, no metrics, IPv4-only, log=warn |
+| `Pi5G/configs/*.yaml` | Pi-optimised configs: max_ue=128, no SCP, no metrics, IPv4-only, log=warn |
 
 The open5gs source itself is untouched — no C code changes, no API changes.
-Mason Core is purely a build-time + config-time selection.
+Pi5G is purely a build-time + config-time selection.
 
 ---
 
@@ -67,13 +67,13 @@ Mason Core is purely a build-time + config-time selection.
 
 ```bash
 # 1. Clone and enter the project
-cd /path/to/gmu-private-5g
+cd /path/to/Pi5G
 
 # 2. Build (installs deps if missing, ~15-30 min on Pi 4)
-sudo ./mason-core/scripts/build.sh
+sudo ./Pi5G/scripts/build.sh
 
 # 3. Install binaries, configs, systemd units, hnet keys
-sudo ./mason-core/scripts/install.sh
+sudo ./Pi5G/scripts/install.sh
 ```
 
 The build script calls:
@@ -86,11 +86,11 @@ ninja -C open5gs/build-mason
 
 ## Configuration
 
-All config files are installed to `/etc/mason-core/`.
+All config files are installed to `/etc/Pi5G/`.
 
 ### PLMN / IMSI customisation
 
-Edit `/etc/mason-core/amf.yaml`:
+Edit `/etc/Pi5G/amf.yaml`:
 ```yaml
 guami:
   - plmn_id:
@@ -144,9 +144,9 @@ sudo systemctl status mason-amf mason-smf mason-upf
 
 ### Without systemd (development / testing)
 ```bash
-sudo ./mason-core/scripts/start.sh
-./mason-core/scripts/status.sh
-sudo ./mason-core/scripts/stop.sh
+sudo ./Pi5G/scripts/start.sh
+./Pi5G/scripts/status.sh
+sudo ./Pi5G/scripts/stop.sh
 ```
 
 ### With supervisord (alternative process manager)
@@ -203,14 +203,3 @@ Or use the open5gs-dbctl CLI tool.
 
 ---
 
-## Differences from Ella Core
-
-| Feature | Ella Core | Mason Core |
-|---------|-----------|-----------|
-| Base | OAI 5GC | Open5GS |
-| NF count | 6 | 7 |
-| PCF | Integrated | Removed |
-| Build | Docker only | Native + Docker |
-| ARM64 | Yes | Yes |
-| Config format | JSON | YAML |
-| License | Apache 2.0 | AGPL-3.0 |
