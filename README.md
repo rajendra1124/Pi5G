@@ -55,11 +55,11 @@ Mason Core is purely a build-time + config-time selection.
 
 | Item | Minimum | Recommended |
 |------|---------|-------------|
-| Model | Pi 3B+ | Pi 4 4GB |
-| OS | Raspberry Pi OS Bookworm 64-bit | same |
+| Model | Pi 3B+ | Pi 5 8GB |
+| OS | Raspberry Pi OS Bookworm 64-bit | DietPi |
 | Storage | 16 GB SD (Class 10) | 32 GB SD or USB SSD |
-| RAM | 2 GB | 4 GB |
-| Cooling | Passive | Active (fan) |
+| RAM | 2 GB | 8 GB |
+| Cooling | Passive | inbuilt (fan) |
 
 ---
 
