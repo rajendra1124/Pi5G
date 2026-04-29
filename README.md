@@ -7,7 +7,7 @@ low-resource hardware such as a **Raspberry Pi 4** (4 GB RAM recommended).
 ---
 
 ## Testbed images
-![Image1](testBed.jpg, testbed1.jpg)
+<img src="testBed.jpg" width="50%"><img src="testbed1.jpg" width="50%">
 ## Architecture
 
 Open5GS has **17 network functions**. Mason Core keeps **7**.
